@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOX MOTORS | Premium Bike Showroom</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#fff;
+ font-family:'Montserrat',Arial,sans-serif;
+ overflow-x:hidden
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+:root{--red:#ed252d;--dark:#151515;--muted:#aaa}
+
+header{
+ height:78px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#0c0c0c;position:sticky;top:0;z-index:100;
+ border-bottom:1px solid #292929
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:27px}
+nav a{font-size:12px;font-weight:700;color:#ddd;transition:.3s}
+nav a:hover{color:var(--red)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-btn,.menu-btn{
+ background:var(--red);border:0;color:#fff;padding:12px 17px;
+ border-radius:4px;font-weight:700
+}
+.menu-btn{display:none}
+
+.hero{
+ min-height:620px;display:flex;align-items:center;padding:80px 8%;
+ background:linear-gradient(90deg,#000 0%,#000e 40%,#0002 100%),
+ url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=85') center/cover
+}
+.hero-content{max-width:620px}
+.tag{color:var(--red);font-size:13px;letter-spacing:4px;font-weight:800}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1.05;margin:20px 0}
+.hero h1 span{color:var(--red)}
+.hero p{color:#ccc;line-height:1.9;max-width:480px;margin-bottom:30px}
+.primary-btn{
+ display:inline-block;background:var(--red);color:white;
+ padding:15px 27px;border:0;border-radius:4px;font-weight:800;
+ transition:.3s
+}
+.primary-btn:hover{background:#bd1119;transform:translateY(-3px)}
+.stats{display:flex;gap:45px;margin-top:45px}
+.stat h2{font-size:27px}
+.stat p{font-size:11px;color:#aaa;margin-top:5px}
+
+section{padding:85px 8%}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head small{color:var(--red);letter-spacing:4px;font-weight:800}
+.section-head h2{font-size:36px;margin-top:12px}
+.section-head h2 span{color:var(--red)}
+.section-head p{color:#999;margin-top:12px;font-size:13px}
+
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.filter-bar input,.filter-bar select{
+ flex:1;min-width:180px;padding:14px;
+ background:#171717;color:white;border:1px solid #333;border-radius:5px;
+ outline:none
+}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--red)}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.category-btn{
+ padding:10px 17px;border:1px solid #333;background:#151515;
+ color:#ccc;border-radius:4px;font-size:12px;font-weight:700
+}
+.category-btn.active,.category-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+.bike-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px
+}
+.bike-card{
+ background:#151515;border:1px solid #282828;border-radius:8px;
+ overflow:hidden;transition:.35s;position:relative
+}
+.bike-card:hover{
+ transform:translateY(-8px);border-color:var(--red);
+ box-shadow:0 15px 40px #ed252d20
+}
+.image-wrap{height:215px;position:relative;overflow:hidden;background:#222}
+.image-wrap img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.bike-card:hover img{transform:scale(1.08)}
+.badge{
+ position:absolute;top:14px;left:14px;background:var(--red);
+ padding:7px 10px;font-size:10px;font-weight:800;border-radius:3px
+}
+.fav-btn{
+ position:absolute;right:14px;top:12px;background:#111c;color:white;
+ border:0;border-radius:50%;width:36px;height:36px;font-size:19px
+}
+.fav-btn.active{color:var(--red)}
+.bike-info{padding:20px}
+.bike-info .type{color:var(--red);font-size:10px;font-weight:800;letter-spacing:2px}
+.bike-info h3{font-size:20px;margin:9px 0}
+.bike-info p{font-size:12px;color:#999;line-height:1.7}
+.price{font-size:21px;color:var(--red);font-weight:900;margin:17px 0}
+.card-actions{display:flex;gap:9px}
+.card-actions button{
+ flex:1;padding:12px 5px;border:0;border-radius:4px;
+ color:white;font-size:11px;font-weight:800;background:var(--red)
+}
+.card-actions .detail-btn{background:#333}
+.card-actions button:hover{opacity:.8}
+.empty{text-align:center;color:#aaa;padding:50px;grid-column:1/-1}
+
+.about{background:#111}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image img{width:100%;height:390px;object-fit:cover;border-radius:8px}
+.about-text h2{font-size:38px;margin:15px 0}
+.about-text h2 span{color:var(--red)}
+.about-text p{color:#aaa;line-height:1.9;font-size:13px;margin-bottom:20px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.feature-item{background:#1c1c1c;padding:18px;border-left:3px solid var(--red)}
+.feature-item b{font-size:13px}
+.feature-item p{font-size:11px;margin:8px 0 0}
+
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.why-card{background:#151515;padding:30px 20px;text-align:center;border-radius:7px;border:1px solid #292929}
+.why-card .icon{font-size:35px}
+.why-card h3{color:var(--red);margin:15px 0;font-size:16px}
+.why-card p{font-size:12px;color:#aaa;line-height:1.7}
+
+.contact{background:#111}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info h2{font-size:35px;margin:12px 0 20px}
+.contact-info p{color:#aaa;line-height:1.8;font-size:13px}
+.contact-info .contact-line{margin-top:22px;color:#ddd}
+.contact-form{display:grid;gap:14px}
+.contact-form input,.contact-form textarea{
+ width:100%;padding:15px;background:#191919;color:#fff;
+ border:1px solid #333;border-radius:4px;outline:none
+}
+.contact-form textarea{height:120px;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--red)}
+
+footer{background:#050505;padding:35px 8%;text-align:center;border-top:1px solid #222}
+footer .logo{margin-bottom:13px}
+footer p{font-size:11px;color:#888;line-height:2}
+
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;z-index:300;
+ align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-box{
+ background:#181818;border:1px solid #444;border-radius:9px;
+ width:100%;max-width:530px;max-height:85vh;overflow:auto;padding:25px
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{font-size:22px}
+.close{background:none;border:0;color:#fff;font-size:28px}
+.modal-bike-img{width:100%;height:220px;object-fit:cover;border-radius:6px}
+.modal-box p{color:#aaa;line-height:1.7;font-size:13px;margin:13px 0}
+.cart-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #333}
+.cart-row img{width:65px;height:55px;object-fit:cover;border-radius:4px}
+.cart-row .cart-name{flex:1;font-size:12px}
+.cart-row .cart-name b{display:block;margin-bottom:6px}
+.remove-btn{background:#333;color:white;border:0;padding:8px;border-radius:3px}
+.cart-total{display:flex;justify-content:space-between;margin:22px 0;font-size:18px;font-weight:800}
+.cart-total span{color:var(--red)}
+.checkout-form{display:grid;gap:12px;margin-top:18px}
+.checkout-form input,.checkout-form textarea{
+ padding:13px;background:#101010;color:white;border:1px solid #444;border-radius:4px
+}
+.checkout-form textarea{height:75px}
+.toast{
+ position:fixed;bottom:25px;right:25px;background:#202020;
+ border-left:4px solid var(--red);padding:16px 22px;border-radius:5px;
+ z-index:500;transform:translateY(100px);opacity:0;transition:.3s;
+ font-size:13px
+}
+.toast.show{transform:translateY(0);opacity:1}
+.whatsapp{
+ position:fixed;bottom:22px;left:22px;background:#20bd63;color:white;
+ border-radius:50%;width:53px;height:53px;display:grid;place-items:center;
+ font-size:25px;z-index:90;box-shadow:0 5px 20px #0008
+}
+
+@media(max-width:800px){
+ header{padding:0 5%}
+ nav{display:none;position:absolute;top:78px;left:0;width:100%;
+ background:#111;padding:25px;flex-direction:column;gap:22px}
+ nav.open{display:flex}
+ .menu-btn{display:block}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .about-image img{height:280px}
+ section{padding:65px 5%}
+ .hero{min-height:550px;padding:60px 6%}
+}
+@media(max-width:450px){
+ .logo{font-size:22px}
+ .cart-btn,.menu-btn{padding:10px;font-size:11px}
+ .stats{gap:20px}
+ .stat h2{font-size:21px}
+ .section-head h2{font-size:29px}
+ .feature-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#home" class="logo">VELOX<span>.</span></a>
+ <nav id="navigation">
+  <a href="#home" onclick="closeMenu()">HOME</a>
+  <a href="#bikes" onclick="closeMenu()">BIKES</a>
+  <a href="#about" onclick="closeMenu()">ABOUT</a>
+  <a href="#contact" onclick="closeMenu()">CONTACT</a>
+ </nav>
+ <div class="header-actions">
+  <button class="cart-btn" onclick="openCart()">🛒 CART (<span id="cartCount">0</span>)</button>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">WELCOME TO VELOX MOTORS</div>
+  <h1>FEEL THE<br><span>POWER.</span><br>OWN THE ROAD.</h1>
+  <p>Discover extraordinary motorcycles built for speed, style and freedom. Find your dream ride with VELOX MOTORS.</p>
+  <a href="#bikes" class="primary-btn">EXPLORE COLLECTION →</a>
+  <div class="stats">
+   <div class="stat"><h2>50+</h2><p>BIKE MODELS</p></div>
+   <div class="stat"><h2>10K+</h2><p>HAPPY RIDERS</p></div>
+   <div class="stat"><h2>100%</h2><p>PASSION</p></div>
+  </div>
+ </div>
+</div>
+
+<section id="bikes">
+ <div class="section-head">
+  <small>OUR COLLECTION</small>
+  <h2>FIND YOUR <span>DREAM BIKE</span></h2>
+  <p>Explore our premium motorcycle collection.</p>
+ </div>
+
+ <div class="filter-bar">
+  <input id="search" type="search" placeholder="🔍 Search bike name..." oninput="renderBikes()">
+  <select id="sort" onchange="renderBikes()">
+   <option value="default">Sort: Featured</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+   <option value="name">Name: A to Z</option>
+  </select>
+ </div>
+
+ <div class="categories">
+  <button class="category-btn active" onclick="setCategory('All',this)">ALL BIKES</button>
+  <button class="category-btn" onclick="setCategory('Sports',this)">SPORTS</button>
+  <button class="category-btn" onclick="setCategory('Superbike',this)">SUPERBIKES</button>
+  <button class="category-btn" onclick="setCategory('Street',this)">STREET</button>
+  <button class="category-btn" onclick="setCategory('Adventure',this)">ADVENTURE</button>
+ </div>
+
+ <div class="bike-grid" id="bikeGrid"></div>
+</section>
+
+<section class="about" id="about">
+ <div class="about-grid">
+  <div class="about-image">
+   <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=85" alt="Motorcycle">
+  </div>
+  <div class="about-text">
+   <small class="tag">WHO WE ARE</small>
+   <h2>MORE THAN JUST <span>A BIKE.</span></h2>
+   <p>At VELOX MOTORS, we believe every ride should be unforgettable. We bring together stunning motorcycle designs and a passion for the open road.</p>
+   <p>Explore our collection and discover the machine that matches your personality.</p>
+   <div class="feature-list">
+    <div class="feature-item"><b>🏁 Premium Collection</b><p>Stylish motorcycles.</p></div>
+    <div class="feature-item"><b>💎 Quality First</b><p>Customer-focused service.</p></div>
+    <div class="feature-item"><b>🤝 Expert Support</b><p>Friendly assistance.</p></div>
+    <div class="feature-item"><b>⚡ Great Experience</b><p>Made for riders.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-head">
+  <small>THE VELOX ADVANTAGE</small>
+  <h2>WHY CHOOSE <span>US?</span></h2>
+ </div>
+ <div class="why-grid">
+  <div class="why-card"><div class="icon">🏍️</div><h3>Premium Bikes</h3><p>Discover a collection of stylish and exciting motorcycles.</p></div>
+  <div class="why-card"><div class="icon">💎</div><h3>Quality Service</h3><p>We focus on quality and a better customer experience.</p></div>
+  <div class="why-card"><div class="icon">🤝</div><h3>Customer Care</h3><p>We are here to help you find your dream motorcycle.</p></div>
+  <div class="why-card"><div class="icon">🔧</div><h3>Expert Guidance</h3><p>Get help understanding your bike options.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-grid">
+  <div class="contact-info">
+   <small class="tag">GET IN TOUCH</small>
+   <h2>LET'S TALK <span style="color:var(--red)">BIKES.</span></h2>
+   <p>Have a question about a motorcycle? Send us a message and our team will be happy to assist you.</p>
+   <p class="contact-line">📍 Pakistan</p>
+   <p class="contact-line">📧 info@veloxmotors.com</p>
+   <p class="contact-line">🏍️ VELOX MOTORS</p>
+  </div>
+  <form class="contact-form" onsubmit="sendContact(event)">
+   <input id="contactName" placeholder="Your Name" required>
+   <input id="contactEmail" type="email" placeholder="Your Email" required>
+   <input id="contactSubject" placeholder="Subject" required>
+   <textarea id="contactMessage" placeholder="Your Message..." required></textarea>
+   <button class="primary-btn">SEND MESSAGE →</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">VELOX<span>.</span></div>
+ <p>RIDE YOUR DREAMS. OWN YOUR FREEDOM.</p>
+ <p>© 2026 VELOX MOTORS. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" id="whatsappLink" href="#" target="_blank" aria-label="WhatsApp">☏</a>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2 id="modalTitle">BIKE DETAILS</h2>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+// EDIT YOUR SHOP SETTINGS HERE
+const SHOP = {
+ whatsapp: "923001234567",
+ currency: "Rs."
+};
+
+// BIKE COLLECTION
+const bikes = [
+ {
+  id:1,name:"Yamaha R1",category:"Superbike",price:8500000,
+  image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+  description:"A thrilling superbike with aggressive styling and impressive performance."
+ },
+ {
+  id:2,name:"Kawasaki Ninja",category:"Sports",price:7200000,
+  image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85",
+  description:"A sporty motorcycle designed for riders who love performance and style."
+ },
+ {
+  id:3,name:"BMW S1000RR",category:"Superbike",price:12500000,
+  image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+  description:"A premium superbike combining engineering and racing-inspired design."
+ },
+ {
+  id:4,name:"Ducati Panigale",category:"Sports",price:15000000,
+  image:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=900&q=85",
+  description:"Italian-inspired motorcycle design with a bold sporty personality."
+ },
+ {
+  id:5,name:"KTM Duke",category:"Street",price:2800000,
+  image:"https://images.unsplash.com/photo-1558980394-0c0d7c1c1c1a?auto=format&fit=crop&w=900&q=85",
+  description:"A bold street bike for an energetic urban riding experience."
+ },
+ {
+  id:6,name:"Honda CBR",category:"Sports",price:5500000,
+  image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+  description:"A stylish sports motorcycle with an engaging riding character."
+ },
+ {
+  id:7,name:"Adventure X",category:"Adventure",price:4800000,
+  image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+  description:"An adventure-inspired bike for riders who enjoy exploring."
+ },
+ {
+  id:8,name:"Street Beast",category:"Street",price:3200000,
+  image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85",
+  description:"A muscular street motorcycle with a distinctive appearance."
+ }
+];
+
+let selectedCategory = "All";
+let cart = [];
+let favourites = new Set();
+
+function money(amount){
+ return SHOP.currency+" "+amount.toLocaleString("en-PK");
+}
+
+function renderBikes(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const sort=document.getElementById("sort").value;
+
+ let filtered=bikes.filter(b=>
+  b.name.toLowerCase().includes(search) &&
+  (selectedCategory==="All" || b.category===selectedCategory)
+ );
+
+ if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
+ if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
+ if(sort==="name") filtered.sort((a,b)=>a.name.localeCompare(b.name));
+
+ const grid=document.getElementById("bikeGrid");
+
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No bikes found. Try another search.</div>';
+  return;
+ }
+
+ grid.innerHTML=filtered.map(b=>`
+  <article class="bike-card">
+   <div class="image-wrap">
+    <img src="${b.image}" alt="${b.name}" loading="lazy">
+    <span class="badge">${b.category}</span>
+    <button class="fav-btn ${favourites.has(b.id)?"active":""}"
+     onclick="toggleFavourite(${b.id})" aria-label="Favourite">
+     ${favourites.has(b.id)?"♥":"♡"}
+    </button>
+   </div>
+   <div class="bike-info">
+    <div class="type">${b.category.toUpperCase()} MOTORCYCLE</div>
+    <h3>${b.name}</h3>
+    <p>${b.description}</p>
+    <div class="price">${money(b.price)}</div>
+    <div class="card-actions">
+     <button onclick="addToCart(${b.id})">ADD TO CART</button>
+     <button class="detail-btn" onclick="showDetails(${b.id})">DETAILS</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function setCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderBikes();
+}
+
+function toggleFavourite(id){
+ if(favourites.has(id)){
+  favourites.delete(id);
+  notify("Removed from favourites");
+ }else{
+  favourites.add(id);
+  notify("Added to favourites ♥");
+ }
+ renderBikes();
+}
+
+function addToCart(id){
+ const bike=bikes.find(b=>b.id===id);
+ cart.push(bike);
+ updateCartCount();
+ notify(bike.name+" added to cart!");
+}
+
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.length;
+}
+
+function showDetails(id){
+ const b=bikes.find(x=>x.id===id);
+ document.getElementById("modalTitle").textContent="BIKE DETAILS";
+ document.getElementById("modalBody").innerHTML=`
+  <img class="modal-bike-img" src="${b.image}" alt="${b.name}">
+  <h2 style="margin-top:18px">${b.name}</h2>
+  <p>${b.description}</p>
+  <p>Category: ${b.category}</p>
+  <h2 style="color:var(--red);margin:15px 0">${money(b.price)}</h2>
+  <button class="primary-btn" onclick="addToCart(${b.id});closeModal()">ADD TO CART</button>
+ `;
+ openModal();
+}
+
+function openCart(){
+ document.getElementById("modalTitle").textContent="YOUR SHOPPING CART";
+ renderCart();
+ openModal();
+}
+
+function renderCart(){
+ const body=document.getElementById("modalBody");
+
+ if(cart.length===0){
+  body.innerHTML='<p>Your cart is empty. Explore our bikes and add your favourite motorcycle!</p>';
+  return;
+ }
+
+ let total=cart.reduce((sum,b)=>sum+b.price,0);
+
+ body.innerHTML=`
+  ${cart.map((b,i)=>`
+   <div class="cart-row">
+    <img src="${b.image}" alt="${b.name}">
+    <div class="cart-name">
+     <b>${b.name}</b>
+     <span style="color:var(--red)">${money(b.price)}</span>
+    </div>
+    <button class="remove-btn" onclick="removeCart(${i})">Remove</button>
+   </div>
+  `).join("")}
+  <div class="cart-total">TOTAL <span>${money(total)}</span></div>
+  <button class="primary-btn" style="width:100%" onclick="showCheckout()">PROCEED TO CHECKOUT</button>
+ `;
+}
+
+function removeCart(index){
+ cart.splice(index,1);
+ updateCartCount();
+ renderCart();
+ notify("Bike removed from cart");
+}
+
+function showCheckout(){
+ if(!cart.length)return;
+ const total=cart.reduce((sum,b)=>sum+b.price,0);
+
+ document.getElementById("modalTitle").textContent="CHECKOUT";
+ document.getElementById("modalBody").innerHTML=`
+  <h3>Order Total: <span style="color:var(--red)">${money(total)}</span></h3>
+  <form class="checkout-form" onsubmit="placeOrder(event)">
+   <input id="buyerName" placeholder="Full Name" required>
+   <input id="buyerPhone" type="tel" placeholder="Phone Number" required>
+   <input id="buyerAddress" placeholder="Delivery City / Address" required>
+   <textarea id="buyerNote" placeholder="Additional Notes (optional)"></textarea>
+   <button class="primary-btn">SEND ORDER ON WHATSAPP</button>
+  </form>
+  <p>This demo sends an order request through WhatsApp. No online payment is processed.</p>
+ `;
+}
+
+function placeOrder(event){
+ event.preventDefault();
+
+ const name=document.getElementById("buyerName").value.trim();
+ const phone=document.getElementById("buyerPhone").value.trim();
+ const address=document.getElementById("buyerAddress").value.trim();
+ const note=document.getElementById("buyerNote").value.trim();
+
+ const total=cart.reduce((sum,b)=>sum+b.price,0);
+ const items=cart.map(b=>"- "+b.name+" : "+money(b.price)).join("\n");
+
+ const message=
+ `NEW VELOX MOTORS ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nBIKES:\n${items}\n\nTotal: ${money(total)}\nNotes: ${note}`;
+
+ if(!/^\d{10,15}$/.test(SHOP.whatsapp)){
+  notify("Please configure the WhatsApp number in the code.");
+  return;
+ }
+
+ window.open("https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function sendContact(event){
+ event.preventDefault();
+
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const subject=document.getElementById("contactSubject").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+
+ const text=`Hello VELOX MOTORS!\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`;
+
+ if(!/^\d{10,15}$/.test(SHOP.whatsapp)){
+  notify("Please configure the WhatsApp number in the code.");
+  return;
+ }
+
+ window.open("https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(text),"_blank");
+ event.target.reset();
+}
+
+function openModal(){
+ document.getElementById("modal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+ document.body.style.overflow="";
+}
+
+function outsideClose(event){
+ if(event.target.id==="modal")closeModal();
+}
+
+function notify(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
+}
+
+function closeMenu(){
+ document.getElementById("navigation").classList.remove("open");
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+document.getElementById("whatsappLink").href=
+ "https://wa.me/"+SHOP.whatsapp;
+
+renderBikes();
+</script>
+
+</body>
+</html>
